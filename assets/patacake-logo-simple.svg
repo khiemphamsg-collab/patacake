@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Pat A Cake (logo đơn giản)</title>
+  <path d="M256,450 L56.0,103.6 A400,400 0 0 1 456.0,103.6 Z" fill="#E5A23B"/>
+  <path d="M256,450 L82.0,148.6 A348,348 0 0 1 430.0,148.6 Z" fill="#FFD15C"/>
+  <circle cx="256" cy="170" r="40" fill="#D63F2D"/>
+  <circle cx="206" cy="270" r="32" fill="#D63F2D"/>
+  <circle cx="322" cy="245" r="30" fill="#D63F2D"/>
+  <circle cx="270" cy="345" r="26" fill="#D63F2D"/>
+</svg>

@@ -1,0 +1,64 @@
+# Pat A Cake - theme GRUB đơn giản: nền tối, logo pizza, danh sách bo góc.
+# Font "Unifont Regular 16" có sẵn trong GRUB nên không cần kèm tệp font.
+
+title-text: ""
+desktop-color: "#1c1210"
+terminal-font: "Unifont Regular 16"
+
++ image {
+    id = "logo"
+    file = "logo.png"
+    left = 50%-64
+    top = 8%
+    width = 128
+    height = 128
+}
+
++ label {
+    id = "brand"
+    text = "Pat A Cake"
+    font = "Unifont Regular 16"
+    color = "#ffd15c"
+    left = 0
+    top = 8%+140
+    width = 100%
+    align = "center"
+}
+
++ label {
+    id = "credit"
+    text = "Dựa trên CaramOS của Vietnam Linux Family"
+    font = "Unifont Regular 16"
+    color = "#a89a8c"
+    left = 0
+    top = 8%+166
+    width = 100%
+    align = "center"
+}
+
++ boot_menu {
+    left = 25%
+    top = 42%
+    width = 50%
+    height = 44%
+    item_font = "Unifont Regular 16"
+    item_color = "#d9cbbd"
+    selected_item_font = "Unifont Regular 16"
+    selected_item_color = "#ffffff"
+    item_height = 32
+    item_padding = 10
+    item_spacing = 6
+    selected_item_pixmap_style = "select_*.png"
+    scrollbar = false
+}
+
++ label {
+    id = "__timeout__"
+    text = "Tự động khởi động sau %d giây"
+    font = "Unifont Regular 16"
+    color = "#a89a8c"
+    left = 0
+    top = 92%
+    width = 100%
+    align = "center"
+}

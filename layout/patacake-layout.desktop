@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Pat A Cake - bố cục kiểu Elementary
+Comment=Áp dụng bố cục thanh trên + dock dưới ở lần đăng nhập đầu tiên
+Exec=/usr/bin/patacake-layout auto
+OnlyShowIn=X-Cinnamon;
+NoDisplay=true
+X-GNOME-Autostart-Delay=6

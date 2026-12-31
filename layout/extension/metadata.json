@@ -1,0 +1,7 @@
+{
+    "uuid": "patacake-elementary@patacake",
+    "name": "Pat A Cake - bố cục kiểu Elementary",
+    "description": "Nạp lớp CSS gỡ thanh tác vụ ba đảo: thanh trên phẳng kiểu Wingpanel và dock dưới kiểu Plank.",
+    "version": "1.0",
+    "cinnamon-version": ["5.8", "6.0", "6.2", "6.4", "6.6", "6.8", "7.0", "7.2"]
+}

@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Pat A Cake
+Description=Màn hình khởi động Pat A Cake: nền tối, logo pizza đơn giản và thanh tiến trình nhỏ.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/patacake
+ScriptFile=/usr/share/plymouth/themes/patacake/patacake.script

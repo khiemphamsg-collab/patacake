@@ -1,0 +1,58 @@
+/* Pat A Cake - bố cục kiểu Elementary OS.
+ * Gỡ "ba đảo": thanh trên là một thanh phẳng (kiểu Wingpanel), thanh dưới trong suốt
+ * chỉ còn vùng giữa là dock bo tròn (kiểu Plank). Dùng !important để thắng theme đang chọn. */
+
+/* ===== Thanh trên (Wingpanel) ===== */
+.panel-top, #panel.panel-top {
+    background-color: rgba(26, 20, 18, 0.80) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #f3ece4 !important;
+}
+.panel-top .panelLeft, .panel-top .panelCenter, .panel-top .panelRight,
+.panel-top #panelLeft, .panel-top #panelCenter, .panel-top #panelRight {
+    background-color: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 6px !important;
+    spacing: 4px !important;
+}
+.panel-top .applet-label, .panel-top .applet-box, .panel-top .panel-button, .panel-top StLabel {
+    color: #f3ece4 !important;
+}
+.panel-top StIcon, .panel-top .system-status-icon, .panel-top .applet-icon {
+    color: #f3ece4 !important;
+}
+
+/* ===== Dock dưới (Plank) ===== */
+.panel-bottom, #panel.panel-bottom {
+    background-color: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.panel-bottom .panelLeft, .panel-bottom .panelRight,
+.panel-bottom #panelLeft, .panel-bottom #panelRight {
+    background-color: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.panel-bottom .panelCenter, .panel-bottom #panelCenter {
+    background-color: rgba(38, 30, 28, 0.68) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38) !important;
+    margin: 0 0 6px 0 !important;
+    padding: 4px 12px !important;
+    spacing: 6px !important;
+}
