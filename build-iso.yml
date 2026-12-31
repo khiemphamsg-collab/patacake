@@ -1,0 +1,123 @@
+name: Build Pat A Cake ISO
+
+# Dựng ISO trên máy chủ của GitHub (miễn phí) rồi tải về máy Windows từ trình duyệt.
+# Cách dùng: tab Actions -> "Build Pat A Cake ISO" -> Run workflow. Xem HUONG-DAN-WINDOWS.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: "Bản cần dựng: workstation = đầy đủ (Cinnamon); lite = nhẹ (Xfce, hiện chỉ đổi tên, logo, màn hình khởi động)"
+        type: choice
+        required: true
+        default: workstation
+        options:
+          - workstation
+          - lite
+      iso_url:
+        description: "Link tải TRỰC TIẾP ISO CaramOS tương ứng (để trống = thử tự tìm trong GitHub Releases của CaramOS)"
+        type: string
+        required: false
+        default: ""
+      iso_sha256:
+        description: "SHA-256 của ISO CaramOS để kiểm tra (không bắt buộc)"
+        type: string
+        required: false
+        default: ""
+      version:
+        description: "Số phiên bản Pat A Cake (chỉ chữ, số, dấu chấm, gạch)"
+        type: string
+        required: false
+        default: "1.0"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      EDITION_KEY: ${{ inputs.edition }}
+      DISTRO_VERSION: ${{ inputs.version }}
+    steps:
+      - name: Lấy mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Kiểm tra tham số và đặt tên bản
+        run: |
+          set -euo pipefail
+          if ! [[ "$DISTRO_VERSION" =~ ^[0-9A-Za-z._-]+$ ]]; then
+            echo "::error::Số phiên bản chỉ được gồm chữ, số, dấu chấm, gạch ngang và gạch dưới."; exit 1
+          fi
+          case "$EDITION_KEY" in
+            workstation) echo "EDITION=Workstation" >> "$GITHUB_ENV"; echo "OUT_NAME=PatACake-Workstation-$DISTRO_VERSION" >> "$GITHUB_ENV" ;;
+            lite)        echo "EDITION=Lite"        >> "$GITHUB_ENV"; echo "OUT_NAME=PatACake-Lite-$DISTRO_VERSION"        >> "$GITHUB_ENV" ;;
+            *) echo "::error::Bản không hợp lệ: $EDITION_KEY"; exit 1 ;;
+          esac
+
+      - name: Giải phóng ổ đĩa (cần ít nhất 20 GB trống)
+        run: |
+          df -h / | tail -1
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL || true
+          df -h / | tail -1
+
+      - name: Cài công cụ dựng ISO
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y squashfs-tools xorriso rsync
+
+      - name: Lấy ISO CaramOS
+        env:
+          ISO_URL: ${{ inputs.iso_url }}
+          ISO_SHA256: ${{ inputs.iso_sha256 }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          url="$ISO_URL"
+          if [ -z "$url" ]; then
+            lite=0; [ "$EDITION_KEY" = lite ] && lite=1
+            url="$(gh api repos/VN-Linux-Family/CaramOS/releases/latest \
+                   | jq -r --argjson lite "$lite" '[.assets[]? | select(.name | test("\\.iso$"; "i")) | select((.name | test("xfce"; "i")) == ($lite == 1)) | .browser_download_url][0] // empty' || true)"
+          fi
+          if [ -z "$url" ]; then
+            echo "::error::Không tự tìm được ISO CaramOS. Hãy dán link tải trực tiếp vào ô iso_url (chuột phải nút tải trên trang CaramOS -> Sao chép địa chỉ liên kết)."
+            exit 1
+          fi
+          echo "Tải ISO từ: $url"
+          curl -L --fail --retry 3 --retry-delay 5 -o CaramOS.iso "$url"
+          if ! file CaramOS.iso | grep -qi 'ISO 9660'; then
+            echo "::error::Tệp tải về không phải ISO (link có thể dẫn tới một trang web chứ không phải tệp). Dùng link tải thẳng."
+            exit 1
+          fi
+          if [ -n "$ISO_SHA256" ]; then echo "$ISO_SHA256  CaramOS.iso" | sha256sum -c -; fi
+          ls -lh CaramOS.iso
+
+      - name: Dựng Pat A Cake
+        run: sudo -E bash scripts/build-iso.sh CaramOS.iso "$OUT_NAME.iso"
+
+      - name: Băm SHA-256 và ghi chú
+        run: |
+          set -euo pipefail
+          sudo chown "$(id -un)" "$OUT_NAME.iso"
+          sha256sum "$OUT_NAME.iso" | tee "$OUT_NAME.iso.sha256"
+          ls -lh "$OUT_NAME.iso"
+          {
+            echo "### $OUT_NAME.iso"
+            echo
+            echo '```'
+            cat "$OUT_NAME.iso.sha256"
+            echo '```'
+            echo "Tải ở mục **Artifacts** cuối trang này, giải nén rồi ghi ra USB bằng balenaEtcher hoặc Rufus (chế độ DD). Chi tiết: HUONG-DAN-WINDOWS.md"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Tải ISO lên (để tải về từ trình duyệt)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.OUT_NAME }}
+          path: |
+            ${{ env.OUT_NAME }}.iso
+            ${{ env.OUT_NAME }}.iso.sha256
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
