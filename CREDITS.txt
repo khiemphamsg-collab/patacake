@@ -1,0 +1,48 @@
+PAT A CAKE - GHI CÔNG VÀ LỜI CẢM ƠN
+===================================
+
+Pat A Cake là bản tuỳ biến (remaster) dựa trên CaramOS, hệ điều hành "Linux cho người Việt"
+do cộng đồng Vietnam Linux Family (VNLF) xây dựng và duy trì.
+
+Gần như mọi thứ bạn đang dùng là công sức của VNLF: App Center, Kiểm tra driver, Trung tâm cập nhật,
+Control Center, bộ gõ tiếng Việt cài sẵn, giao diện, bản dịch, tài liệu, việc kiểm thử và hỗ trợ người dùng.
+Pat A Cake chỉ thay tên, logo, màn hình khởi động và bố cục thanh tác vụ. Chúng tôi tôn trọng và biết ơn
+VNLF, và khuyến khích bạn ủng hộ dự án gốc.
+
+  CaramOS (trang chủ)     https://caramos.vietnamlinuxfamily.net
+  Mã nguồn trên GitHub    https://github.com/VN-Linux-Family/CaramOS
+  Ủng hộ CaramOS          https://caramos.vietnamlinuxfamily.net/support/
+  Vietnam Linux Family    https://vietnamlinuxfamily.net
+
+Nền tảng của CaramOS là Linux Mint 22.x (Cinnamon) và Ubuntu 24.04 LTS, cùng rất nhiều dự án mã nguồn mở khác.
+Xin cảm ơn tất cả những người đã làm ra chúng.
+
+Menu lưới ứng dụng kiểu Ubuntu trong Pat A Cake là Cinnamenu của fredcw (Cinnamon Spices, UUID Cinnamenu@json).
+Pat A Cake chỉ tải về và đặt nó vào dock; mọi công sức viết applet là của tác giả, hãy ghé trang của họ:
+  https://cinnamon-spices.linuxmint.com/applets/view/322
+
+Pat A Cake là dự án độc lập. Đây KHÔNG phải sản phẩm chính thức của CaramOS hay VNLF,
+và không được VNLF bảo trợ hay xác nhận.
+
+Giấy phép: GPL-3.0, giống CaramOS. Thông báo bản quyền gốc được giữ nguyên.
+
+Hỗ trợ
+------
+Lỗi nào có cả trên CaramOS gốc thì bạn có thể báo cho VNLF. Lỗi riêng của Pat A Cake (logo, bố cục kiểu
+Elementary, màn hình khởi động, lệnh patacake-*) xin đừng gửi cho VNLF, vì họ không làm ra phần đó.
+
+Quyền riêng tư
+--------------
+Các tính năng của CaramOS được giữ nguyên, kể cả việc máy báo ẩn danh mỗi ngày một lần cho trang CaramOS
+rằng máy đang được dùng (kèm phiên bản). Muốn tắt hẳn: sudo caramos-ota --stats off
+
+---------------------------------------------------------------------------------------------------
+ENGLISH SUMMARY
+Pat A Cake is a remaster of CaramOS, the "Linux for Vietnamese users" made by the Vietnam Linux Family
+(VNLF) community. App Center, Driver Check, Update Center, Control Center, the Vietnamese typing setup and
+nearly everything else are VNLF's work; Pat A Cake only changes the name, logo, boot screens and taskbar layout.
+We respect and thank VNLF and encourage you to support the original project (links above).
+The Ubuntu-style app grid is Cinnamenu by fredcw (Cinnamon Spices); Pat A Cake only downloads it.
+Pat A Cake is independent: it is not an official CaramOS/VNLF product and is not endorsed by them.
+Licensed under GPL-3.0 like CaramOS. Bugs that also exist in stock CaramOS may be reported to VNLF;
+Pat A Cake-specific issues should not be sent to them.
